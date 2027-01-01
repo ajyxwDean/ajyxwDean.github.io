@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的第一个网页</title>
+
+  <style>
+    /* ===== 主题变量：改这里就能换配色 ===== */
+    :root {
+      --bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --text: #2c3e50;
+      --muted: #7f8c8d;
+      --primary: #3498db;
+      --primary-dark: #2980b9;
+      --border: #e1e6ec;
+    }
+
+    /* 深色主题（JS 切换时生效） */
+    body.dark {
+      --bg: #1c2530;
+      --card-bg: #263241;
+      --text: #e8eef5;
+      --muted: #9aa9b8;
+      --border: #35445a;
+    }
+
+    /* ===== 基础重置 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color .3s, color .3s;
+    }
+
+    /* ===== 布局容器 ===== */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== 页头 ===== */
+    header {
+      background: linear-gradient(135deg, #3498db, #6c5ce7);
+      color: #fff;
+      padding: 60px 0 50px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 32px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      opacity: .9;
+      font-size: 15px;
+    }
+
+    /* ===== 导航 ===== */
+    nav {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      transition: background-color .3s;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      justify-content: center;
+      padding: 14px 0;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 15px;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* ===== 主内容 ===== */
+    main {
+      padding: 40px 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+      transition: background-color .3s, border-color .3s;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* ===== 按钮 ===== */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 15px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      transition: background-color .2s, transform .1s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    button:active {
+      transform: scale(.97);
+    }
+
+    button.ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    button.ghost:hover {
+      background: rgba(52, 152, 219, .12);
+    }
+
+    /* ===== 页脚 ===== */
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== 小屏幕适配 ===== */
+    @media (max-width: 600px) {
+      header { padding: 44px 0 36px; }
+      header h1 { font-size: 24px; }
+      nav ul { gap: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 页头 -->
+  <header>
+    <div class="container">
+      <h1>我的第一个网页</h1>
+      <p>用 HTML + CSS + JavaScript 搭建的基础模板</p>
+    </div>
+  </header>
+
+  <!-- 导航 -->
+  <nav>
+    <ul>
+      <li><a href="#home">首页</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </nav>
+
+  <!-- 主体 -->
+  <main class="container">
+    <section class="card" id="home">
+      <h2>欢迎 👋</h2>
+      <p>
+        这是一个最基础的网页结构示例，包含语义化的
+        <code>header</code>、<code>nav</code>、<code>main</code>、<code>footer</code> 标签，
+        并用 CSS 变量实现了主题切换。
+      </p>
+      <div class="btn-group">
+        <button id="countBtn">点击计数：<span id="count">0</span></button>
+        <button class="ghost" id="themeBtn">切换深色主题</button>
+      </div>
+    </section>
+
+    <section class="card" id="about">
+      <h2>关于</h2>
+      <p>
+        把这段代码保存为 <code>index.html</code>，双击用浏览器打开即可看到效果。
+        你可以随意修改文字、颜色和布局，做出属于自己的页面。
+      </p>
+    </section>
+
+    <section class="card" id="contact">
+      <h2>联系</h2>
+      <p>邮箱：hello@example.com</p>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <div class="container">
+      © 2025 我的网页 · 使用 HTML / CSS / JS 构建
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script>
+    // 1) 点击计数
+    let num = 0;
+    const countEl = document.getElementById('count');
+    document.getElementById('countBtn').addEventListener('click', () => {
+      num++;
+      countEl.textContent = num;
+    });
+
+    // 2) 切换深色 / 浅色主题
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeBtn.textContent = isDark ? '切换浅色主题' : '切换深色主题';
+    });
+  </script>
+</body>
+</html>
