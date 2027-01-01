@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于我 · 李政峰</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6ea8'/%3E%3Cstop offset='1' stop-color='%23ff9a7a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E6%9D%8E%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#3a2230; --muted:#8a5d70; --faint:#b493a2;
+    --brand:#ff5f8f; --brand2:#ff9a7a;
+    --card:#ffffff; --line:rgba(120,40,80,.09);
+    --shadow:0 10px 30px rgba(180,70,120,.12);
+    --radius:24px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; color:var(--ink); line-height:1.8; min-height:100vh;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 520px at 88% -12%, rgba(255,154,122,.30), transparent 60%),
+      radial-gradient(820px 520px at -12% -4%, rgba(255,110,168,.24), transparent 55%),
+      linear-gradient(180deg,#fff4f8 0%, #fff1ec 100%);
+    background-attachment:fixed;
+  }
+  a{-webkit-tap-highlight-color:transparent;}
+
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.74);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);
+    text-decoration:none;white-space:nowrap;flex-shrink:0;}
+  .brand-dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:15px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 6px 14px rgba(255,95,143,.4);}
+  .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;}
+  .links::-webkit-scrollbar{display:none;}
+  .links a{white-space:nowrap;padding:8px 14px;border-radius:999px;color:var(--muted);
+    text-decoration:none;font-size:15px;font-weight:600;transition:.2s;}
+  .links a:hover{background:rgba(255,95,143,.10);color:var(--brand);}
+  .links a.active{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    box-shadow:0 6px 16px rgba(255,95,143,.35);}
+
+  .wrap{max-width:820px;margin:0 auto;padding:52px 20px 60px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:40px 40px;animation:rise .6s ease both;}
+  .profile{display:flex;gap:30px;align-items:center;flex-wrap:wrap;}
+  .avatar-xl{position:relative;overflow:hidden;flex:none;width:104px;height:104px;border-radius:30px;display:grid;place-items:center;
+    color:#fff;font-size:44px;font-weight:800;letter-spacing:2px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    box-shadow:0 18px 38px rgba(255,95,143,.38);}
+  .avatar-xl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;}
+  .info{flex:1;min-width:240px;}
+  .info h1{margin:0;font-size:clamp(28px,5vw,36px);line-height:1.25;}
+  .info .en{color:var(--faint);font-weight:700;font-size:16px;letter-spacing:1px;margin-top:2px;}
+  .tags{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 4px;}
+  .tag{background:#fff0f5;color:#e0487c;border:1px solid rgba(255,95,143,.18);
+    padding:5px 15px;border-radius:999px;font-size:13.5px;font-weight:700;}
+
+  .divider{height:1px;background:var(--line);margin:28px 0 24px;}
+  .bio{font-size:18px;color:#5c3a49;margin:0;}
+  .bio .wave{display:inline-block;animation:wave 2.4s ease-in-out infinite;transform-origin:70% 70%;}
+  @keyframes wave{0%,60%,100%{transform:rotate(0);}10%,30%{transform:rotate(16deg);}20%,40%{transform:rotate(-8deg);}}
+
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:26px;}
+  .fact{background:#fff7fa;border:1px solid var(--line);border-radius:16px;padding:16px 18px;}
+  .fact .k{font-size:13px;color:var(--faint);font-weight:700;letter-spacing:1px;}
+  .fact .v{font-size:16.5px;font-weight:800;color:var(--ink);margin-top:2px;}
+  .fact-link{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:999px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;
+    font-size:13.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 6px 14px rgba(255,95,143,.28);transition:.2s;}
+  .fact-link:hover{transform:translateY(-1px);box-shadow:0 9px 18px rgba(255,95,143,.38);}
+
+  .page-actions{margin-top:32px;text-align:center;}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:16px;font-weight:700;
+    color:#fff;text-decoration:none;padding:13px 30px;border-radius:999px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 10px 22px rgba(255,95,143,.32);transition:.2s;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 15px 28px rgba(255,95,143,.42);}
+
+  .foot{text-align:center;color:var(--faint);font-size:13.5px;padding:26px 16px 4px;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+  @media (max-width:640px){
+    .nav-inner{flex-direction:column;align-items:stretch;gap:8px;padding:10px 14px;}
+    .brand{justify-content:center;}
+    .links{margin-left:0;}
+    .wrap{padding:34px 16px 48px;}
+    .card{padding:30px 24px;}
+    .profile{flex-direction:column;text-align:center;}
+    .tags{justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="brand-dot">李</span>我的小站</a>
+    <nav class="links" aria-label="主导航">
+      <a href="../index.html">首页</a>
+      <a href="web.html">快捷网站</a>
+      <a href="specific.html">本地特色</a>
+      <a href="about.html" class="active">关于我</a>
+      <a href="more.html">更多</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="profile">
+      <div class="avatar-xl">
+        <img src="images/image.png" alt="李政峰" onerror="this.remove()">
+        李
+      </div>
+      <div class="info">
+        <h1>李政峰</h1>
+        <div class="en">英文名 · Ivan</div>
+        <div class="tags">
+          <span class="tag">初一学生</span>
+          <span class="tag">本站站长</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <p class="bio">你好呀<span class="wave">👋</span>，我叫李政峰，英文名 Ivan，现在上初一，很高兴在我的小站遇见你，希望你能认识我。<br>这是我的第一个网站</p>
+
+    <div class="facts">
+      <div class="fact">
+        <div class="k">姓名</div>
+        <div class="v">李政峰</div>
+      </div>
+      <div class="fact">
+        <div class="k">英文名</div>
+        <div class="v">Ivan</div>
+      </div>
+      <div class="fact">
+        <div class="k">年级</div>
+        <div class="v">初一</div>
+      </div>
+      <div class="fact">
+        <div class="k">洛谷</div>
+        <div class="v">个人</div>
+        <a class="fact-link" href="https://www.luogu.com.cn/user/2463103">点我打开</a>
+      </div>
+      <div class="fact">
+        <div class="k">Billbill</div>
+        <div class="v">个人</div>
+        <a class="fact-link" href="https://space.bilibili.com/1272854323?spm_id_from=333.1007.0.0">点我打开</a>
+      </div>
+    </div>
+  </section>
+  <!---https://space.bilibili.com/1272854323?spm_id_from=333.1007.0.0---!>
+
+  <div class="page-actions">
+    <a class="btn" href="../index.html">← 返回首页</a>
+  </div>
+
+  <p class="foot">我的小站 · 李政峰（Ivan）</p>
+</main>
+</body>
+</html>

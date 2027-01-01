@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的小站 · 首页</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f7cff'/%3E%3Cstop offset='1' stop-color='%2335c6f4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E7%AB%99%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#18233f; --muted:#5d6b8a; --faint:#93a1bf;
+    --brand:#4f7cff; --brand2:#35c6f4;
+    --orange:#ff8a5c; --pink:#ff6ea8; --green:#22c997; --violet:#8b7bff;
+    --card:#ffffff; --line:rgba(24,35,63,.08);
+    --shadow:0 10px 30px rgba(40,72,140,.10);
+    --shadow-hover:0 20px 46px rgba(40,72,140,.18);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; color:var(--ink); line-height:1.7; min-height:100vh;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 520px at 88% -12%, rgba(53,198,244,.28), transparent 60%),
+      radial-gradient(820px 520px at -12% -4%, rgba(79,124,255,.24), transparent 55%),
+      linear-gradient(180deg,#f4f8ff 0%, #ecf2ff 100%);
+    background-attachment:fixed;
+  }
+  a{-webkit-tap-highlight-color:transparent;}
+
+  /* ===== 顶部导航 ===== */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.72);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink);
+    text-decoration:none;white-space:nowrap;flex-shrink:0;}
+  .brand-dot{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:15px;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 6px 14px rgba(79,124,255,.4);}
+  .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;}
+  .links::-webkit-scrollbar{display:none;}
+  .links a{white-space:nowrap;padding:8px 14px;border-radius:999px;color:var(--muted);
+    text-decoration:none;font-size:15px;font-weight:600;transition:.2s;}
+  .links a:hover{background:rgba(79,124,255,.10);color:var(--brand);}
+  .links a.active{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));
+    box-shadow:0 6px 16px rgba(79,124,255,.35);}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:44px 20px 60px;}
+
+  /* ===== 首页 Hero ===== */
+  .hero{text-align:center;padding:30px 12px 10px;animation:rise .6s ease both;}
+  .hero .hello{display:inline-block;font-size:14px;font-weight:700;letter-spacing:2px;color:var(--brand);
+    background:rgba(79,124,255,.10);padding:6px 16px;border-radius:999px;margin-bottom:18px;}
+  .hero h1{margin:0 0 14px;font-size:clamp(32px,6vw,52px);line-height:1.2;letter-spacing:1px;
+    background:linear-gradient(115deg,#2f6bff 0%,#1fb6e6 52%,#17c99b 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p{margin:0 auto;max-width:620px;color:var(--muted);font-size:clamp(16px,2.4vw,19px);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:40px;}
+  .card{position:relative;display:block;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px 24px 24px;text-decoration:none;color:inherit;
+    box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease;overflow:hidden;
+    animation:rise .6s ease both;}
+  .card:nth-child(2){animation-delay:.06s;}.card:nth-child(3){animation-delay:.12s;}
+  .card:nth-child(4){animation-delay:.18s;}.card:nth-child(5){animation-delay:.24s;}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);}
+  .card::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;
+    background:var(--glow,rgba(79,124,255,.12));transition:transform .3s ease;}
+  .card:hover::after{transform:scale(1.35);}
+  .ico{position:relative;z-index:1;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+    font-size:27px;margin-bottom:16px;color:#fff;box-shadow:0 10px 20px var(--ishadow,rgba(79,124,255,.32));}
+  .i-blue{background:linear-gradient(135deg,#4f7cff,#6aa6ff);--ishadow:rgba(79,124,255,.35);--glow:rgba(79,124,255,.14);}
+  .i-green{background:linear-gradient(135deg,#19c99b,#37e0bc);--ishadow:rgba(25,201,155,.32);--glow:rgba(25,201,155,.14);}
+  .i-pink{background:linear-gradient(135deg,#ff6ea8,#ff9a7a);--ishadow:rgba(255,110,168,.32);--glow:rgba(255,110,168,.14);}
+  .i-violet{background:linear-gradient(135deg,#8b7bff,#b18cff);--ishadow:rgba(139,123,255,.32);--glow:rgba(139,123,255,.14);}
+  .card h3{position:relative;z-index:1;margin:0 0 6px;font-size:19px;}
+  .card p{position:relative;z-index:1;margin:0;color:var(--muted);font-size:14.5px;}
+  .arrow{position:absolute;right:22px;bottom:22px;z-index:1;color:#c0cbde;font-size:18px;
+    transition:transform .25s ease,color .25s ease;}
+  .card:hover .arrow{color:var(--brand);transform:translate(3px,-3px);}
+
+  .foot{text-align:center;color:var(--faint);font-size:13.5px;padding:26px 16px 8px;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto;}}
+  @media (max-width:640px){
+    .nav-inner{flex-direction:column;align-items:stretch;gap:8px;padding:10px 14px;}
+    .brand{justify-content:center;}
+    .links{margin-left:0;justify-content:flex-start;}
+    .wrap{padding:30px 16px 48px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="brand-dot">站</span>我的小站</a>
+    <nav class="links" aria-label="主导航">
+      <a href="index.html" class="active">首页</a>
+      <a href="src/web.html">快捷网站</a>
+      <a href="src/specific.html">本地特色</a>
+      <a href="src/about.html">关于我</a>
+      <a href="src/more.html">更多</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="hello">WELCOME · 欢迎光临</span>
+    <h1>Hello，这里是我的小站</h1>
+    <p>一个由李政峰（Ivan）亲手搭建的小角落，收藏常用网站，日记和关于我的一切。</p>
+  </section>
+
+  <section class="grid" aria-label="站点导航">
+    <a class="card" href="src/web.html">
+      <span class="ico i-blue">🧭</span>
+      <h3>快捷网站</h3>
+      <p>常用网站一键直达，还能按名称实时搜索。</p>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="card" href="src/specific.html">
+      <span class="ico i-green">✨</span>
+      <h3>本地特色</h3>
+      <p>我们如此热爱咕咕嘎嘎，来看看这里的故事。</p>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="card" href="src/about.html">
+      <span class="ico i-pink">👋</span>
+      <h3>关于我</h3>
+      <p>我叫李政峰，英文名 Ivan，一名初一学生。</p>
+      <span class="arrow">↗</span>
+    </a>
+
+    <a class="card" href="src/more.html">
+      <span class="ico i-violet">➕</span>
+      <h3>更多</h3>
+      <p>更多有趣的链接和探索，点进来看看。</p>
+      <span class="arrow">↗</span>
+    </a>
+  </section>
+
+  <p class="foot">我的小站 · 李政峰（Ivan）</p>
+</main>
+
+</body>
+</html>
